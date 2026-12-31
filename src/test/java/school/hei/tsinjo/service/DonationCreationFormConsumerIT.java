@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static school.hei.tsinjo.model.PaymentStatus.VERIFYING;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import school.hei.tsinjo.conf.FacadeIT;
@@ -22,6 +23,8 @@ class DonationCreationFormConsumerIT extends FacadeIT {
     return "MP250811.1103.C" + String.format("%05d", (int) (Math.random() * 99999));
   }
 
+  // TODO: re-enable once Vola preprod is back
+  @Disabled("Vola preprod is down")
   @Test
   void donate_then_read_donations() {
     var ref1 = generateValidPspId();
@@ -54,6 +57,8 @@ class DonationCreationFormConsumerIT extends FacadeIT {
     assertEquals("Andria", user.getLastName());
   }
 
+  // TODO: re-enable once Vola preprod is back
+  @Disabled("Vola preprod is down")
   @Test
   void donations_cannot_have_same_pspId() {
     String pspId = generateValidPspId();

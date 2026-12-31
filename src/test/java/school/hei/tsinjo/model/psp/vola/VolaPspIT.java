@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static school.hei.tsinjo.model.PaymentStatus.CONFIRMED;
 import static school.hei.tsinjo.model.psp.PspType.ORANGE_MONEY;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import school.hei.tsinjo.conf.FacadeIT;
@@ -11,6 +12,8 @@ import school.hei.tsinjo.conf.FacadeIT;
 class VolaPspIT extends FacadeIT {
   @Autowired VolaPsp volaPsp;
 
+  // TODO: re-enable once Vola preprod is back
+  @Disabled("Vola preprod is down")
   @Test
   void read_succeeded_payment() {
     var volaPayment =
